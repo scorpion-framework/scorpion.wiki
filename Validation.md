@@ -23,8 +23,20 @@ and it can be added to the validation by adding it as attribute:
 ```d
 struct Number {
 
-    @HigherThan100
+    @HigherThan100("The number must be higher than 100")
     long number;
 
 }
 ```
+
+#### Provided validators
+
+Some common validators are provided to simplify the process:
+- `NotEmpty` checks that strings are not empty.
+- `Min` checks that strings' length is higher or equals the given number.
+- `Max` checks that strings' length is lower or equals to the given number.
+- `NotZero` checks that numbers are different from 0.
+- `Regex` compares the input string to the given regular expression and only validates it when it perfectly matches.
+- `Email` validates an email address using `std.uri.emailLength`.
+
+`Optional` is a special attribute that indicates that the field is valid when it's not present in the request or it's empty.
