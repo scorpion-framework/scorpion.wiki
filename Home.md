@@ -1,11 +1,3 @@
-Scorpion
-<img align="right" alt="Logo" width="100" src="https://i.imgur.com/A7ozW1W.png">
-=======
-
-[![DUB Package](https://img.shields.io/dub/v/scorpion.svg)](https://code.dlang.org/packages/scorpion)
-[![Build Status](https://travis-ci.org/scorpion-framework/scorpion.svg?branch=master)](https://travis-ci.org/scorpion-framework/scorpion)
-[![Chat](https://img.shields.io/badge/chat-on%20discord-7289da.svg)](https://discord.gg/b3YQ3J6)
-
 Scorpion is a web framework written in D built on top of [lighttp](https://github.com/Kripth/lighttp) that allows you to create websites and other web applications in a very simple way.
 
 ## Getting started
