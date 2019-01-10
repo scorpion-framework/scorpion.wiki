@@ -111,4 +111,8 @@ In this case `/number/92384` will print `92384`, but `/number/55.5` will result 
 
 ##### Body
 
-`@Body` is used to get the content of the request's body.
+`@Body` is used to get the content of the request's body. The parameter must be a `struct` or a `class` callable with an empty constructor containing fields that will be validated before calling the route's function.
+
+If the validation fails the server returns a `400 Bad Request` client error and does not call the function, unless the function also has a parameter of type `Validation`: in that case the function is called even when the validation fails.
+
+This wiki has [a page](Validation) about validation that describes how attributes can be used for custom validation of `struct`s and `class`es.
