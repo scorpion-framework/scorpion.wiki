@@ -34,11 +34,11 @@ class Controller {
 
 ### Custom attributes
 
-Routes can optionally have custom attributes that with a `test` function that is called before the route's function is called and determine whether the route's function will be called.
+Routes can optionally have custom attributes that contains a `test` function which is called before the route's function is and determine whether the route's function will be called.
 
-An example of a custom attributes are `Auth`, which checks whether the client is logged in and/or has the given roles and returns a `403 Unauthorized` if it does not, `AuthRedirect` which does the same as `Auth` except it redirects the client to the given location on failure and `Async`, which just sets the response as asynchronous.
+An example of a custom attributes are `Auth`, which checks whether the client is logged in and/or has the given roles and returns a `401 Unauthorized` if it does not, `AuthRedirect` which does the same as `Auth` except it redirects the client to the given location on failure and `Async`, which just sets the response as asynchronous.
 
-An example of custom attribute that checks whether the client has a cookie called `password` that is needed to enter a certain route function:
+An example of custom attribute that checks whether the client has a cookie called `password` that is needed to enter a certain route:
 ```d
 struct NeedPassword {
 
@@ -65,6 +65,8 @@ class NeedPasswordController {
 
 }
 ```
+
+The `Context`, which must be the first an only parameter of the `test` function, contains the current request, response and session of the client.
 
 ### Arguments
 
