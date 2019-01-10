@@ -7,4 +7,10 @@ They both contain headers, which can be read (case-insensitive) by treating the 
 #### Path
 It is possible to get the path of the request using the `url.path` property and the query parameters using the `url.queryParams` property.
 
+#### Cookies
+Cookies are lazily initialized by calling the property `cookies`, that returns an associative array.
+
 ### Response
+
+#### Cookies
+Cookies are added by calling the `add` function and passing an instance of `Cookie` as the first parameter. It is possible to add multiple cookies.
