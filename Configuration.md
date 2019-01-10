@@ -5,4 +5,7 @@ It contains key-value pairs that are read on startup.
 
 Useful configuration keys are:
 
-- `scorpion.profiles`: indicates which profiles are active. The wiki contains [a page dedicated to profiles](Profiles)
+- `scorpion.profiles` indicates which profiles are active. The wiki contains [a page dedicated to profiles](Profiles).
+- `scorpion.log` indicates the log level of the applications. Valid values are `all`, `trace`, `info`, `warning`, `error`, `critical`, `fatal` and `off`. The default value is `info`.
+- `scorpion.ip` indicates the ip address where the server is started. The default value is `0.0.0.0`.
+- `scorpion.port` indicates the port where the server is started. The default value is `80`.
