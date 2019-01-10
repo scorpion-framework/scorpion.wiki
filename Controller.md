@@ -1,8 +1,6 @@
-# Controllers
-
 A controller maps paths to methods.
 
-A controller is a public class annotated with `@Controller` that contains public methods annotated with `@Route` (`@Get`, used in the example, is an alias for `@Route("GET")`).
+A controller is a public class annotated with `@Controller` that contains public functions annotated with `@Route` (`@Get`, used in the example, is an alias for `@Route("GET")`).
 
 ### Forget the `/`s
 
@@ -30,6 +28,40 @@ class Controller {
 	// will route to /controller/example/example
 	@Get("example", "example")
 	getExample() {}
+
+}
+```
+
+### Custom attributes
+
+Routes can optionally have custom attributes that with a `test` function that is called before the route's function is called and determine whether the route's function will be called.
+
+An example of a custom attributes are `Auth`, which checks whether the client is logged in and/or has the given roles and returns a `403 Unauthorized` if it does not, `AuthRedirect` which does the same as `Auth` except it redirects the client to the given location on failure and `Async`, which just sets the response as asynchronous.
+
+An example of custom attribute that checks whether the client has a cookie called `password` that is needed to enter a certain route function:
+```d
+struct NeedPassword {
+
+    string password;
+
+    bool test(Context context) {
+        if(auto password = "password" in context.request.cookies) {
+            return *password == this.password;
+        } else {
+            return false;
+        }
+    }
+
+}
+
+@Controller
+class NeedPasswordController {
+
+    @NeedPassword("~secret_code~")
+    @Get("secret-page")
+    getSecretPage(Response response) {
+        response.body = "Welcome to the secret page.";
+    }
 
 }
 ```
